@@ -1,5 +1,20 @@
 {
-	"extends": [
-		"config:base"
+	"extends": ["config:recommended"],
+	"minimumReleaseAge": "2 days",
+	"packageRules": [
+		{
+			"description": "Keep Vite+ and its aliased Vite core together.",
+			"matchPackageNames": [
+				"vite-plus",
+				"@voidzero-dev/vite-plus-core"
+			],
+			"groupName": "vite-plus-toolchain",
+			"rangeStrategy": "pin"
+		},
+		{
+			"description": "Update Vitest through vp migrate to match Vite+.",
+			"matchPackageNames": ["vitest"],
+			"enabled": false
+		}
 	]
 }

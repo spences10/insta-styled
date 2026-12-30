@@ -1,39 +1,41 @@
 {
 	"name": "insta-styled",
-	"private": true,
 	"version": "0.0.1",
+	"private": true,
 	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"format": "prettier --write .",
-		"lint": "prettier --check . && eslint .",
-		"test:unit": "vitest",
-		"test": "npm run test:unit -- --run && npm run test:e2e",
+		"dev": "vp dev",
+		"build": "vp build",
+		"preview": "vp preview",
+		"prepare": "svelte-kit sync",
+		"check": "svelte-kit sync && pnpm lint && svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.svelte.json --watch --fail-on-warnings",
+		"format": "vp check --fix",
+		"lint": "vp check --deny-warnings",
+		"test:unit": "vp test",
+		"test": "pnpm run test:unit --run && pnpm run test:e2e",
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^2.0.0",
-		"@eslint/js": "^9.39.1",
-		"@playwright/test": "^1.56.1",
-		"@sveltejs/adapter-auto": "^7.0.0",
-		"@sveltejs/kit": "^2.48.4",
-		"@sveltejs/vite-plugin-svelte": "^5.1.0",
-		"eslint": "^9.39.1",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-svelte": "^3.13.0",
-		"globals": "^16.5.0",
-		"prettier": "^3.6.2",
-		"prettier-plugin-svelte": "^3.4.0",
-		"svelte": "^5.43.5",
-		"svelte-check": "^4.3.3",
-		"typescript": "^5.9.3",
-		"typescript-eslint": "^8.46.4",
-		"vite": "^7.2.2",
-		"vitest": "^3.2.4"
-	}
+		"@fontsource-variable/dm-sans": "^6.0.0",
+		"@lucide/svelte": "^1.96.0",
+		"@playwright/test": "1.66.1",
+		"@sveltejs/adapter-auto": "^10.0.0",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"typescript": "7.1.2",
+		"vite": "catalog:",
+		"vite-plus": "catalog:",
+		"vitest": "catalog:"
+	},
+	"engines": {
+		"node": ">=24.15.0"
+	},
+	"packageManager": "pnpm@12.31.0"
 }

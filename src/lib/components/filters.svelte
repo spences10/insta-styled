@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { filtersList } from '$lib/utils'
+	import { filtersList } from '#lib/utils/index.js'
 
 	export let value = ''
 </script>

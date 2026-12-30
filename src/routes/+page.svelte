@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Filters from '$lib/components/filters.svelte'
-	import { filtersList } from '$lib/utils'
+	import Filters from '#lib/components/filters.svelte'
+	import { filtersList } from '#lib/utils/index.js'
 	import '../instagram.css'
 
 	let optionValue = $state('')
